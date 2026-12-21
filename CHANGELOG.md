@@ -12,7 +12,7 @@
 - Titels, omschrijvingen, Open Graph, structured data, deelafbeelding en sitemap bijgewerkt.
 - Logo op alle pagina's 160px breed en als WebP met PNG als terugval; onderstreping in het menu overal via scaleX.
 - Privacyverklaring aangevuld met de aanmelding voor updates en het gebruik van NC Compare.
-- Algemene voorwaarden herzien voor gratis software en maatwerk, met een verwijzing bij de knoppen van NC Compare.
+- Algemene voorwaarden herzien voor alle software van Byte Company en maatwerk, met een verwijzing bij de knoppen van NC Compare.
 
 ## Unreleased — 2026-09-02
 
