@@ -190,10 +190,13 @@ footer{background:var(--pine-deep);color:#8FCDBD;padding:44px 0}
 }
 @media (min-width:761px) and (max-width:940px){.nav-links{gap:20px}.nav .btn{white-space:nowrap}}
 /* achtergrond */
-.artikel .story-tekst{row-gap:44px}
+/* elk deel is een eigen blok: de kop loopt mee zolang je dat deel leest */
+.artikel .story-tekst{display:block}
+.artikel .deel{display:grid;grid-template-columns:.8fr 1.35fr;gap:18px 60px;align-items:start}
+.artikel .deel+.deel{margin-top:44px}
 .artikel .story-tekst h2{line-height:1.25}
 .pagehead .datum{margin-top:14px}
-@media (max-width:860px){.artikel .story-tekst{row-gap:8px}.artikel .story-body{margin-bottom:28px}}
+@media (max-width:860px){.artikel .deel{grid-template-columns:1fr;gap:8px 0}.artikel .deel+.deel{margin-top:36px}}
 .artikel .story-body ul{list-style:none;margin:0 0 16px}
 .artikel .story-body li{position:relative;padding-left:22px;margin-bottom:8px;font-size:15.5px;color:var(--slate)}
 .artikel .story-body li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--mint)}
@@ -250,41 +253,51 @@ footer{background:var(--pine-deep);color:#8FCDBD;padding:44px 0}
 
   <div class="wrap story artikel">
     <article class="story-tekst">
-      <h2>Hoe het begon</h2>
-      <div class="story-body">
-        <p>Met 30 jaar ervaring in de maakindustrie, waarvan een groot deel als CAD/CAM-programmeur, weet ik hoe vaak je tijdens je werk behoefte hebt aan een praktisch stuk gereedschap. Even een STEP-bestand openen, een maat controleren, een model aanpassen of een technische tekening maken.</p>
-        <p>Vanuit die dagelijkse behoefte is ByteCAD ontstaan. Ook het idee dat je voor veel van deze werkzaamheden afhankelijk bent van relatief kostbare software, heeft mij aan het denken gezet.</p>
-        <p><strong>Hoeveel daarvan zou ik eigenlijk zelf kunnen ontwikkelen?</strong></p>
-        <p>In 2026 ben ik begonnen met ontwikkelen. Wat begon als een persoonlijk experiment, groeide uit tot een zelfstandige 3D CAD-applicatie die ik uiteindelijk graag met anderen wil delen.</p>
-        <figure class="story-foto"><img src="bytecad-atlas-360_v1.0.webp" alt="3D-model Atlas 360 in ByteCAD: een gefreesd huis met boringen, kamers en koelribben" width="1600" height="900" loading="lazy"></figure>
-      </div>
-      <h2>Gratis CAD-software voor iedereen</h2>
-      <div class="story-body">
-        <p>Mijn uitgangspunt is dat de basisfunctionaliteiten van ByteCAD straks voor iedereen gratis beschikbaar komen. Of je nu hobbyist, student, ontwerper, ondernemer of werkzaam in de maakindustrie bent.</p>
-        <p>Met deze versie wil ik een breed toegankelijke CAD-omgeving bieden voor het ontwerpen, bekijken, meten en aanpassen van 3D-modellen en het maken van technische tekeningen.</p>
-        <p>Ook na de introductie wil ik de gratis versie blijven verbeteren.</p>
-      </div>
-      <h2>Extra mogelijkheden voor de maakindustrie</h2>
-      <div class="story-body">
-        <p>Vanuit mijn eigen werkervaring zie ik daarnaast mogelijkheden voor meer specialistische gereedschappen. Functies die vooral interessant zijn voor werkvoorbereiders, calculators, engineers en CNC-programmeurs.</p>
-        <p>Ook daar werk ik aan. Daarover later meer.</p>
-        <p>Juist bij deze functies komt mijn eigen praktijkervaring goed van pas. Het zijn vraagstukken waar ik zelf in mijn dagelijkse werkzaamheden regelmatig mee te maken heb.</p>
-      </div>
-      <h2>Eén bestand. Volledig offline.</h2>
-      <div class="story-body">
-        <p>Een belangrijk uitgangspunt bij de ontwikkeling van ByteCAD is onafhankelijkheid.</p>
-        <p>ByteCAD draait rechtstreeks in je browser vanuit één HTML-bestand. Zonder installatie, zonder account en zonder verplichte cloudverbinding.</p>
-        <p>Je modellen blijven op je eigen computer. Zeker binnen de maakindustrie, waar regelmatig met vertrouwelijke productgegevens wordt gewerkt, vind ik dat een belangrijk voordeel.</p>
-      </div>
-      <h2>Hoe nu verder?</h2>
-      <div class="story-body">
-        <p>ByteCAD is momenteel volop in ontwikkeling en nog niet beschikbaar om te downloaden. Voordat ik de eerste versie beschikbaar stel, wil ik de software verder testen, verfijnen en een aantal zaken zorgvuldig afronden.</p>
-        <p>Daarna blijf ik ByteCAD ontwikkelen vanuit mijn eigen behoefte, ervaring en nieuwsgierigheid. Daarbij wil ik ook graag luisteren naar de mensen die er daadwerkelijk mee gaan werken.</p>
-        <p>Welke functies mis je? Waar verlies je dagelijks tijd aan? Welke werkzaamheden zouden eenvoudiger kunnen?</p>
-        <p>Goede ideeën en waardevolle feedback uit de maakindustrie helpen mij om ByteCAD steeds verder te verbeteren.</p>
-        <p>Mijn ambitie is om CAD-software toegankelijker te maken voor iedereen, met aanvullende specialistische gereedschappen voor wie daar in de praktijk behoefte aan heeft.</p>
-        <p><strong>Harald Harms</strong><br>Oprichter van Byte Company</p>
-      </div>
+      <section class="deel">
+        <h2>Hoe het begon</h2>
+        <div class="story-body">
+          <p>Met 30 jaar ervaring in de maakindustrie, waarvan een groot deel als CAD/CAM-programmeur, weet ik hoe vaak je tijdens je werk behoefte hebt aan een praktisch stuk gereedschap. Even een STEP-bestand openen, een maat controleren, een model aanpassen of een technische tekening maken.</p>
+          <p>Vanuit die dagelijkse behoefte is ByteCAD ontstaan. Ook het idee dat je voor veel van deze werkzaamheden afhankelijk bent van relatief kostbare software, heeft mij aan het denken gezet.</p>
+          <p><strong>Hoeveel daarvan zou ik eigenlijk zelf kunnen ontwikkelen?</strong></p>
+          <p>In 2026 ben ik begonnen met ontwikkelen. Wat begon als een persoonlijk experiment, groeide uit tot een zelfstandige 3D CAD-applicatie die ik uiteindelijk graag met anderen wil delen.</p>
+          <figure class="story-foto"><img src="bytecad-atlas-360_v1.0.webp" alt="3D-model Atlas 360 in ByteCAD: een gefreesd huis met boringen, kamers en koelribben" width="1600" height="900" loading="lazy"></figure>
+        </div>
+      </section>
+      <section class="deel">
+        <h2>Gratis CAD-software voor iedereen</h2>
+        <div class="story-body">
+          <p>Mijn uitgangspunt is dat de basisfunctionaliteiten van ByteCAD straks voor iedereen gratis beschikbaar komen. Of je nu hobbyist, student, ontwerper, ondernemer of werkzaam in de maakindustrie bent.</p>
+          <p>Met deze versie wil ik een breed toegankelijke CAD-omgeving bieden voor het ontwerpen, bekijken, meten en aanpassen van 3D-modellen en het maken van technische tekeningen.</p>
+          <p>Ook na de introductie wil ik de gratis versie blijven verbeteren.</p>
+        </div>
+      </section>
+      <section class="deel">
+        <h2>Extra mogelijkheden voor de maakindustrie</h2>
+        <div class="story-body">
+          <p>Vanuit mijn eigen werkervaring zie ik daarnaast mogelijkheden voor meer specialistische gereedschappen. Functies die vooral interessant zijn voor werkvoorbereiders, calculators, engineers en CNC-programmeurs.</p>
+          <p>Ook daar werk ik aan. Daarover later meer.</p>
+          <p>Juist bij deze functies komt mijn eigen praktijkervaring goed van pas. Het zijn vraagstukken waar ik zelf in mijn dagelijkse werkzaamheden regelmatig mee te maken heb.</p>
+        </div>
+      </section>
+      <section class="deel">
+        <h2>Eén bestand. Volledig offline.</h2>
+        <div class="story-body">
+          <p>Een belangrijk uitgangspunt bij de ontwikkeling van ByteCAD is onafhankelijkheid.</p>
+          <p>ByteCAD draait rechtstreeks in je browser vanuit één HTML-bestand. Zonder installatie, zonder account en zonder verplichte cloudverbinding.</p>
+          <p>Je modellen blijven op je eigen computer. Zeker binnen de maakindustrie, waar regelmatig met vertrouwelijke productgegevens wordt gewerkt, vind ik dat een belangrijk voordeel.</p>
+        </div>
+      </section>
+      <section class="deel">
+        <h2>Hoe nu verder?</h2>
+        <div class="story-body">
+          <p>ByteCAD is momenteel volop in ontwikkeling en nog niet beschikbaar om te downloaden. Voordat ik de eerste versie beschikbaar stel, wil ik de software verder testen, verfijnen en een aantal zaken zorgvuldig afronden.</p>
+          <p>Daarna blijf ik ByteCAD ontwikkelen vanuit mijn eigen behoefte, ervaring en nieuwsgierigheid. Daarbij wil ik ook graag luisteren naar de mensen die er daadwerkelijk mee gaan werken.</p>
+          <p>Welke functies mis je? Waar verlies je dagelijks tijd aan? Welke werkzaamheden zouden eenvoudiger kunnen?</p>
+          <p>Goede ideeën en waardevolle feedback uit de maakindustrie helpen mij om ByteCAD steeds verder te verbeteren.</p>
+          <p>Mijn ambitie is om CAD-software toegankelijker te maken voor iedereen, met aanvullende specialistische gereedschappen voor wie daar in de praktijk behoefte aan heeft.</p>
+          <p><strong>Harald Harms</strong><br>Oprichter van Byte Company</p>
+        </div>
+      </section>
     </article>
   </div>
 
