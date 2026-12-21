@@ -47,7 +47,7 @@ a{color:inherit;text-decoration:none}
 .nav-in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;height:72px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em}
 .bmark{width:30px;height:30px;border-radius:8px;background:var(--pine);color:var(--mint);display:grid;place-items:center;font-family:var(--mono);font-size:15px;font-weight:700}
-.nav-links{display:grid;grid-template-columns:repeat(4,max-content);justify-content:center;align-items:center;gap:40px;margin-left:auto}
+.nav-links{display:grid;grid-template-columns:repeat(5,max-content);justify-content:center;align-items:center;gap:40px;margin-left:auto}
 .nav-links a{font-size:14.5px;color:var(--slate);transition:color .15s;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;flex-shrink:0;font-weight:600;width:100%;min-width:0;height:34px;padding:0;position:relative}
 .nav-links a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:9px;font-weight:600;font-size:15px;padding:11px 20px;border:1px solid transparent;cursor:pointer;transition:transform .12s,background .15s,border-color .15s}
@@ -213,6 +213,8 @@ footer{background:var(--pine-deep);color:#8FCDBD;padding:44px 0;margin-top:96px}
 /* --- logo-regen (matrix) hero --- */
 .logo-rain{position:relative;background:var(--pine-deep);height:clamp(190px,26vh,260px);overflow:hidden;border-bottom:1px solid var(--line)}
 .logo-rain canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (min-width:761px) and (max-width:940px){.nav-links{gap:20px}.nav .btn{white-space:nowrap}}
+.foot-links{flex-wrap:wrap}.foot-links a{white-space:nowrap}
 </style>
 <link rel="stylesheet" href="privacy-cookies.css">
 </head>
@@ -226,6 +228,7 @@ footer{background:var(--pine-deep);color:#8FCDBD;padding:44px 0;margin-top:96px}
     <div class="nav-links">
       <a href="index.html" aria-current="page">Home</a>
       <a href="index.html#tools">Tools</a>
+      <a href="achtergrond.html">Achtergrond</a>
       <a href="over-ons.html">Over ons</a>
       <a href="contact.html">Contact</a>
     </div>
@@ -237,6 +240,7 @@ footer{background:var(--pine-deep);color:#8FCDBD;padding:44px 0;margin-top:96px}
   <div class="mobiel-menu" id="mobielmenu" hidden>
     <a href="index.html">Home</a>
     <a href="index.html#tools">Tools</a>
+    <a href="achtergrond.html">Achtergrond</a>
     <a href="over-ons.html">Over ons</a>
     <a href="contact.html">Contact</a>
     <a class="btn btn-mint" href="nc-compare.html">NC Compare gratis</a>
@@ -368,6 +372,7 @@ footer{background:var(--pine-deep);color:#8FCDBD;padding:44px 0;margin-top:96px}
       <div class="foot-links">
         <a href="index.html">Home</a>
         <a href="index.html#tools">Tools</a>
+        <a href="achtergrond.html">Achtergrond</a>
         <a href="over-ons.html">Over ons</a>
         <a href="contact.html">Contact</a>
       </div>

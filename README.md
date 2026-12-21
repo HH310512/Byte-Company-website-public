@@ -10,6 +10,8 @@ Broncode van [bytecompany.nl](https://bytecompany.nl). Statische site, geen buil
 | `nc-compare.html` | Productpagina van NC Compare |
 | `tools/nc-compare.html` | NC Compare zelf (V1.8.9), voor proberen en downloaden. Bij een nieuwe versie: bestand vervangen en het versienummer in de downloadnaam op `nc-compare.html` aanpassen |
 | `diensten.html` / `process-scan.html` | Alleen nog doorverwijzing naar de homepage — **laten staan** voor oude links |
+| `achtergrond.html` | Overzicht van artikelen en nieuws. Nieuw artikel: kaart bovenaan toevoegen en de pagina in `sitemap.xml` zetten |
+| `achtergrond-bytecad.html` | Artikel over ByteCAD; kopieer dit bestand voor een nieuw artikel |
 | `over-ons.html` | Verhaal, tijdlijn, werkwijze |
 | `contact.html` | Contactgegevens + formulier (Formspree) |
 | `logo.webp` / `logo.png` | Logo in de navigatie (WebP met PNG als terugval) |

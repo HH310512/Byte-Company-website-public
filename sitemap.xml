@@ -11,6 +11,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://bytecompany.nl/achtergrond.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bytecompany.nl/achtergrond-bytecad.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://bytecompany.nl/over-ons.html</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>

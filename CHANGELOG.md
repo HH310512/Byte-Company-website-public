@@ -8,7 +8,8 @@
 - `diensten.html` en `process-scan.html` verwijzen door naar de homepage.
 - Over ons en contact aangepast aan de nieuwe positionering.
 - Ervaring bijgewerkt van 25 naar 30 jaar.
-- Menu en footer: Home, Tools, Over ons, Contact, met de knop "NC Compare gratis".
+- Nieuwe pagina `achtergrond.html` voor artikelen en nieuws, met het eerste artikel `achtergrond-bytecad.html`.
+- Menu en footer: Home, Tools, Achtergrond, Over ons, Contact, met de knop "NC Compare gratis".
 - Titels, omschrijvingen, Open Graph, structured data, deelafbeelding en sitemap bijgewerkt.
 - Logo op alle pagina's 160px breed en als WebP met PNG als terugval; onderstreping in het menu overal via scaleX.
 - Privacyverklaring aangevuld met de aanmelding voor updates en het gebruik van NC Compare.
