@@ -7,10 +7,15 @@ Broncode van [bytecompany.nl](https://bytecompany.nl). Statische site, geen buil
 | Bestand | Wat het is |
 |---|---|
 | `index.html` | Homepage |
-| `diensten.html` | Diensten (automatisering, dashboards, apps, websites) + FAQ |
+| `nc-compare.html` | Productpagina van NC Compare |
+| `tools/nc-compare.html` | NC Compare zelf (V1.8.9), voor proberen en downloaden. Bij een nieuwe versie: bestand vervangen en het versienummer in de downloadnaam op `nc-compare.html` aanpassen |
+| `diensten.html` / `process-scan.html` | Alleen nog doorverwijzing naar de homepage — **laten staan** voor oude links |
 | `over-ons.html` | Verhaal, tijdlijn, werkwijze |
 | `contact.html` | Contactgegevens + formulier (Formspree) |
-| `logo.png` | Logo in de navigatie |
+| `logo.webp` / `logo.png` | Logo in de navigatie (WebP met PNG als terugval) |
+| `band.webp` / `band.png` | Logo in de bandanimatie op de homepage |
+| `cursor-shared.js` | Cursoranimatie op de subpagina's |
+| `privacy-cookies.css` / `privacy-cookies.js` | Cookiebanner en cookie-instellingen |
 | `favicon.ico` / `favicon.png` | Browserpictogram |
 | `og-image.jpg` / `og-image.png` | Preview-afbeelding bij het delen van links (1200×630) |
 | `sitemap.xml` | Pagina-overzicht voor Google |
@@ -21,7 +26,7 @@ Broncode van [bytecompany.nl](https://bytecompany.nl). Statische site, geen buil
 
 1. Open deze map in VS Code.
 2. Bekijken kan door een html-bestand in de browser te openen, maar handiger is de extensie **Live Server**: rechtsklik op `index.html` → "Open with Live Server". De pagina ververst dan vanzelf bij elke wijziging.
-3. Let op: het contactformulier verstuurt ook lokaal echt — testberichten komen gewoon binnen.
+3. Let op: het contactformulier en het aanmeldblok versturen ook lokaal echt — testberichten komen gewoon binnen.
 
 ## Wijzigingen live zetten
 
@@ -31,9 +36,10 @@ Na inhoudelijke wijzigingen: `lastmod` in `sitemap.xml` bijwerken en de sitemap 
 
 ## Afspraken die in de code verwerkt zitten
 
-- **Dienstvolgorde is overal**: automatisering, dashboards, apps, websites — ook in het contactformulier.
-- **Nergens een e-mailadres** op de site; contact loopt via het formulier (endpoint staat in `contact.html`, variabele `FORM_ENDPOINT`; het ontvangstadres stel je in bij Formspree zelf).
-- **Geen prijzen of vaste-prijsbeloftes**; de werkwijze (verkenning → stappen met elk een eigen afspraak) staat in de FAQ op `diensten.html`. De zichtbare FAQ en de FAQ-data in de `<script type="application/ld+json">` moeten gelijk blijven.
+- **Menu op elke pagina gelijk**: Home, Tools, Over ons, Contact, met rechts de knop naar `nc-compare.html`. Nieuwe producten krijgen een blok in de toolsectie van `index.html`.
+- **Bij elke tool staat wat hij niet doet.** Beloftes over lokaal draaien en geen installatie gelden per tool, niet voor heel Byte Company.
+- **Nergens een e-mailadres** op de site; contact loopt via het formulier (endpoint staat in `contact.html` en `index.html`, variabele `FORM_ENDPOINT`; aanmeldingen voor updates herken je aan het onderwerp "Aanmelding updates"; het ontvangstadres stel je in bij Formspree zelf).
+- **Placeholders** die nog ingevuld moeten worden: zoek in de html-bestanden op `PLACEHOLDER`.
 - **Open Graph-tags** staan per pagina in de `<head>`; previews worden door platforms gecachet (verversen via LinkedIn Post Inspector).
 - De JSON-LD staat bewust op één regel (meerdere regels braken eerder previews op iOS).
 

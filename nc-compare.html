@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NC Compare: NC-programma's vergelijken | Byte Company</title>
+<meta name="description" content="NC Compare zet twee NC-programma's naast elkaar en toont wat er echt veranderd is. Gratis, lokaal in je browser, zonder installatie of account.">
+<link rel="canonical" href="https://bytecompany.nl/nc-compare.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://bytecompany.nl/#organisatie","name":"Byte Company","url":"https://bytecompany.nl/","logo":"https://bytecompany.nl/logo.png","image":"https://bytecompany.nl/og-image.jpg","telephone":"+31627249877","description":"Software voor de maakindustrie, gemaakt vanuit 30 jaar ervaring in de verspaning.","address":{"@type":"PostalAddress","addressRegion":"Noord-Brabant","addressCountry":"NL"},"areaServed":{"@type":"Country","name":"Nederland"},"knowsAbout":["CNC-programmering","NC-programma's","CAD/CAM","werkvoorbereiding","maakindustrie"]},{"@type":"WebSite","@id":"https://bytecompany.nl/#website","url":"https://bytecompany.nl/","name":"Byte Company","inLanguage":"nl-NL","publisher":{"@id":"https://bytecompany.nl/#organisatie"}},{"@type":"SoftwareApplication","@id":"https://bytecompany.nl/nc-compare.html#software","name":"NC Compare","url":"https://bytecompany.nl/nc-compare.html","description":"Vergelijkt twee NC-programma's op waarde en markeert kritieke wijzigingen. Draait lokaal in de browser.","applicationCategory":"BusinessApplication","operatingSystem":"Webbrowser","inLanguage":["nl","en","de"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://bytecompany.nl/#organisatie"}}]}</script>
+  <!-- Preview bij het delen van een link (Open Graph) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bytecompany.nl/nc-compare.html">
+<meta property="og:title" content="NC Compare: NC-programma's vergelijken | Byte Company">
+<meta property="og:description" content="Twee NC-programma's naast elkaar, met alleen de verschillen die ertoe doen. Gratis en lokaal in je browser.">
+<meta property="og:image" content="https://bytecompany.nl/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Byte Company">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NC Compare: NC-programma's vergelijken | Byte Company">
+<meta name="twitter:description" content="Twee NC-programma's naast elkaar, met alleen de verschillen die ertoe doen. Gratis en lokaal in je browser.">
+<meta name="twitter:image" content="https://bytecompany.nl/og-image.jpg">
+
+<style>
+:root{
+  --pine:#0E3B36;
+  --pine-deep:#0A2E29;
+  --mint:#7FE8C3;
+  --mint-tint:#DDF7EC;
+  --mint-dark:#14574C;
+  --ink:#131A18;
+  --mist:#F4F7F6;
+  --slate:#5E6E69;
+  --line:#E1E8E5;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-y:scroll}
+body{font-family:var(--sans);background:var(--mist);color:var(--ink);line-height:1.65;font-size:16px;padding-top:72px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--mint-dark);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(244,247,246,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em}
+.bmark{width:30px;height:30px;border-radius:8px;background:var(--pine);color:var(--mint);display:grid;place-items:center;font-family:var(--mono);font-size:15px;font-weight:700}
+.nav-links{display:grid;grid-template-columns:repeat(4,max-content);justify-content:center;align-items:center;gap:40px;margin-left:auto}
+.nav-links a{font-size:14.5px;color:var(--slate);transition:color .15s;position:relative;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;flex-shrink:0;font-weight:600;width:100%;min-width:0;height:34px;padding:0}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a[aria-current]{color:var(--ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:9px;font-weight:600;font-size:15px;padding:11px 20px;border:1px solid transparent;cursor:pointer;transition:transform .12s,background .15s,border-color .15s}
+.btn:active{transform:scale(.98)}
+.btn-mint{background:var(--mint);color:var(--pine-deep)}
+.btn-mint:hover{background:#8FF0CE}
+.btn-pine{background:var(--pine);color:#EFFBF6}
+.btn-pine:hover{background:#12463F}
+.btn-ghost{background:transparent;color:var(--pine);border-color:#C7D2CE}
+.btn-ghost:hover{border-color:var(--pine)}
+.nav .btn{padding:9px 16px;font-size:14px}
+
+.pagehead{padding:76px 0 56px}
+.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--mint-dark);margin-bottom:12px}
+h1{font-size:clamp(32px,4vw,46px);line-height:1.1;letter-spacing:-.025em;font-weight:700}
+.pagehead p{margin-top:16px;font-size:17.5px;color:var(--slate);max-width:54ch}
+.knoppen{display:flex;gap:12px;flex-wrap:wrap}
+.pagehead .knoppen{margin-top:28px}
+
+#openen{scroll-margin-top:0}
+.dienst{background:#fff;border:1px solid var(--line);border-radius:16px;padding:40px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;margin-bottom:16px}
+.tag{font-family:var(--mono);font-size:12.5px;color:var(--mint-dark);background:var(--mint-tint);padding:4px 10px;border-radius:6px;display:inline-block;margin-bottom:16px}
+.dienst h2{font-size:24px;letter-spacing:-.015em;margin-bottom:10px}
+.dienst .desc{font-size:15.5px;color:var(--slate)}
+
+.krijgt{background:var(--mist);border:1px solid var(--line);border-radius:12px;padding:24px 26px}
+.krijgt h3{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--slate);margin-bottom:14px;font-weight:600}
+.krijgt ul{list-style:none}
+.krijgt li{position:relative;padding:8px 0 8px 24px;font-size:15px}
+.krijgt li::before{content:"";position:absolute;left:0;top:14px;width:10px;height:10px;border-radius:50%;background:var(--mint)}
+
+h2.sectie{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;font-weight:700}
+
+/* kaarten (zelfde als op de homepage) */
+.verschil{padding:88px 0 72px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}
+.card h3{font-size:19px;letter-spacing:-.01em;margin-bottom:8px}
+.card p{font-size:15px;color:var(--slate)}
+
+/* afbeeldingsvak */
+.beeld{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;font-family:var(--mono);font-size:13px;color:var(--slate)}
+.beeld span{padding:0 20px}
+.beeld img{width:100%;height:100%;display:block;object-fit:cover}
+.beeld.breed{aspect-ratio:21/9;margin-bottom:16px}
+
+.cta-sec{padding:88px 0}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:32px;background:var(--pine);border-radius:20px;padding:48px 56px;flex-wrap:wrap;color:#EFFBF6}
+.cta h2{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em}
+.cta p{color:#B9DCD0;margin-top:8px;max-width:52ch}
+.cta .btn-ghost{color:#EFFBF6;border-color:rgba(127,232,195,.3)}
+.cta .btn-ghost:hover{border-color:var(--mint)}
+
+footer{background:var(--pine-deep);color:#8FCDBD;padding:44px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot .brand{color:#EFFBF6}
+.foot .bmark{background:var(--mint);color:var(--pine-deep)}
+.foot-links{display:flex;gap:22px;font-size:14px}
+.foot-links a:hover{color:#EFFBF6}
+.foot small{font-size:13px;font-family:var(--mono)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+@media (max-width:860px){
+  .dienst{grid-template-columns:1fr;padding:28px;gap:26px}
+  .cards{grid-template-columns:1fr}
+  .cta{padding:36px 28px}
+}
+@media (max-width:640px){
+  .nav-links{display:none}
+  .pagehead{padding:56px 0 40px}
+  .verschil{padding:64px 0 48px}
+}
+
+/* --- hamburger menu --- */
+.menu-btn{display:none;flex-direction:column;justify-content:center;align-items:stretch;gap:5px;width:44px;height:42px;background:transparent;border:1px solid var(--line);border-radius:9px;cursor:pointer;padding:0 11px}
+.menu-btn span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobiel-menu{display:none;border-top:1px solid var(--line);background:rgba(244,247,246,.98);padding:10px 24px 20px}
+.mobiel-menu a{display:block;padding:13px 4px;font-size:16px;color:var(--ink);border-bottom:1px solid var(--line)}
+.mobiel-menu a.btn{border-bottom:none;margin-top:14px;justify-content:center;text-align:center;padding:12px 20px}
+@media (max-width:760px){
+  .nav-links,.nav-cta{display:none}
+  .menu-btn{display:flex;margin-left:auto}
+  .mobiel-menu:not([hidden]){display:block}
+}
+/* --- footer contactregel --- */
+.foot-sub{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(127,232,195,.14);font-size:13px;font-family:var(--mono);color:#8FCDBD}
+.foot-sub a:hover{color:#EFFBF6}
+
+.pagehead .kicker,.pagehead h1,.pagehead p{animation:rise .75s cubic-bezier(.22,1,.36,1) both}
+.pagehead h1{animation-delay:.08s}
+.pagehead p{animation-delay:.16s}
+
+/* --- modernisering: logo & animaties --- */
+.brand img{height:42px;width:160px;display:block;object-fit:contain;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.brand:hover img{transform:scale(1.045)}
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:6px;right:6px;bottom:-6px;height:2px;background:var(--mint);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.nav-links a:hover::after,.nav-links a[aria-current]::after{transform:scaleX(1)}
+.btn{transition:transform .18s cubic-bezier(.22,1,.36,1),background .15s,border-color .15s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(14,59,54,.45)}
+.btn:active{transform:translateY(0) scale(.98)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(26px);filter:blur(6px)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.reveal,.card,.step,.waarde,.dienst,.fam-card,.info-card,.form-card{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1),filter .7s cubic-bezier(.22,1,.36,1),box-shadow .4s cubic-bezier(.22,1,.36,1),border-color .25s,background .2s}
+.card:hover,.step:hover,.waarde:hover{transform:translateY(-4px);border-color:#B9CCC5;box-shadow:0 18px 40px -22px rgba(14,59,54,.3)}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;filter:none;transition:none}
+  .brand img,.btn,.nav-links a::after{transition:none}
+  .hero .eyebrow,.hero h1,.hero .sub,.hero-cta,.hero-note,.console,.pagehead .kicker,.pagehead h1,.pagehead p{animation:none}
+}
+
+/* --- header stabiliteit --- */
+.nav-in{transition:none}
+.brand img{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+</style>
+<link rel="stylesheet" href="privacy-cookies.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="Byte Company — naar home">
+      <picture><source srcset="logo.webp" type="image/webp"><img src="logo.png" alt="Byte Company"></picture>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools" aria-current="true">Tools</a>
+      <a href="over-ons.html">Over ons</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <a class="btn btn-mint nav-cta" href="#openen">NC Compare gratis</a>
+    <button class="menu-btn" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="mobielmenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobiel-menu" id="mobielmenu" hidden>
+    <a href="index.html">Home</a>
+    <a href="index.html#tools">Tools</a>
+    <a href="over-ons.html">Over ons</a>
+    <a href="contact.html">Contact</a>
+    <a class="btn btn-mint" href="#openen">NC Compare gratis</a>
+  </div>
+</nav>
+
+<header class="pagehead">
+  <div class="wrap">
+    <p class="kicker">nc compare</p>
+    <h1>Zie wat er echt veranderd is in je NC-programma</h1>
+    <p>NC Compare zet twee NC-programma's naast elkaar en laat alleen de verschillen zien die ertoe doen. Gratis, lokaal in je browser en zonder installatie of account.</p>
+    <div class="knoppen">
+      <a class="btn btn-pine" href="tools/nc-compare.html" target="_blank" rel="noopener">Probeer in je browser</a>
+      <a class="btn btn-ghost" href="tools/nc-compare.html" download="nc-compare-V1_8_9.html">Download</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="beeld reveal"><img src="nc-compare-vergelijking_v1.0.webp" alt="Twee NC-programma's naast elkaar: een voeding die 12% hoger is en een verdwenen decimale punt staan in rood, andere bloknummers tellen niet mee" width="1600" height="900"></div>
+
+  <section class="verschil">
+    <p class="kicker">verschil</p>
+    <h2 class="sectie">Het verschil met een gewone vergelijker</h2>
+    <div class="cards">
+      <div class="card reveal">
+        <span class="tag">waarde</span>
+        <h3>Vergelijkt op waarde</h3>
+        <p>X10.0 is gelijk aan X10.000 en G01 aan G1.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag">ruis</span>
+        <h3>Negeert ruis</h3>
+        <p>Hernummerde N-regels en een datum of tijd in de kop tellen niet als verschil.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag">kritiek</span>
+        <h3>Markeert wat kritiek is</h3>
+        <p>Wijzigingen in voeding, toerental, gereedschap, correcties en M- en G-codes staan in rood, met een knop naar de volgende. Een verdwenen decimale punt is op Fanuc-besturingen altijd kritiek.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag">context</span>
+        <h3>Toont de context</h3>
+        <p>Bij elk verschil zie je het actieve gereedschap en hoe groot de wijziging is, bijvoorbeeld +12% voeding.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag">besturing</span>
+        <h3>Kent je besturing</h3>
+        <p>Fanuc en Siemens, elk met eigen regels. Heidenhain zit erin als beta.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag">praktijk</span>
+        <h3>Van 3.420 naar 68</h3>
+        <p>Een programma van ruim 44.000 regels, opnieuw gepost met andere bloknummering: 3.420 verschillen als de bloknummers meetellen, 68 als NC Compare ze negeert.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="beeld breed reveal"><img src="nc-compare-schermafbeelding_v1.0.webp" alt="Schermafbeelding van NC Compare: twee programma's naast elkaar met rode markeringen, en onderin het verschilvenster met het actieve gereedschap en de wijziging in procenten" width="1680" height="720" loading="lazy"></div>
+
+  <section class="dienst reveal" id="grenzen">
+    <div>
+      <span class="tag">grenzen</span>
+      <h2>Wat NC Compare niet doet</h2>
+      <p class="desc">NC Compare vergelijkt, maar controleert niet of een programma goed of veilig is. Simulatie en proefloop blijven nodig.</p>
+    </div>
+    <div class="krijgt">
+      <h3>goed om te weten</h3>
+      <ul>
+        <li>De markering in rood is een hulp, geen garantie dat de rest onschadelijk is</li>
+        <li>Getest met programma's voor Fanuc en Siemens. Heidenhain en andere besturingen zijn nog niet getest. Gebruik je die? We horen graag wat je tegenkomt.</li>
+        <li>Wat de tool niet herkent, blijft zichtbaar als verschil</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta-sec" id="openen">
+    <div class="cta reveal">
+      <div>
+        <h2>NC Compare gebruiken</h2>
+        <p>Probeer hem direct in je browser, of download het bestand (298 KB) en gebruik hem zonder internet. In beide gevallen verlaten je programma's je computer niet.</p>
+      </div>
+      <div class="knoppen">
+        <a class="btn btn-mint" href="tools/nc-compare.html" target="_blank" rel="noopener">Probeer in je browser</a>
+        <a class="btn btn-ghost" href="tools/nc-compare.html" download="nc-compare-V1_8_9.html">Download</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="index.html"><span class="bmark">B</span> Byte Company</a>
+      <div class="foot-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#tools">Tools</a>
+        <a href="over-ons.html">Over ons</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="foot-sub">
+      <a href="tel:+31627249877">+31 6 27 24 98 77</a>
+      <span>Noord-Brabant, NL</span>
+      <span>KvK 89199073</span>
+      <a href="voorwaarden.html">Algemene voorwaarden</a>
+      <a href="privacy.html">Privacyverklaring</a>
+      <button class="cookie-settings-link" type="button" data-cookie-settings>Cookie-instellingen</button>
+      <span>© 2026 Byte Company</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var els = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    els.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); setTimeout(function(){ e.target.style.transitionDelay = "0ms"; }, 900); }
+      });
+    }, { threshold: .12 });
+    els.forEach(function(el){
+      var p = el.parentElement, i = 0;
+      if (p) { for (var j = 0; j < p.children.length; j++) { if (p.children[j] === el) break; if (p.children[j].classList && p.children[j].classList.contains("reveal")) i++; } }
+      el.style.transitionDelay = Math.min(i * 90, 360) + "ms";
+      io.observe(el);
+    });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var mb = document.querySelector(".menu-btn");
+  var mm = document.getElementById("mobielmenu");
+  if (!mb || !mm) return;
+  mb.addEventListener("click", function(){
+    var open = mb.getAttribute("aria-expanded") === "true";
+    mb.setAttribute("aria-expanded", String(!open));
+    mb.setAttribute("aria-label", open ? "Menu openen" : "Menu sluiten");
+    mm.hidden = open;
+  });
+})();
+</script>
+
+
+<script src="cursor-shared.js"></script>
+<script src="privacy-cookies.js"></script>
+</body>
+</html>

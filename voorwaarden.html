@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Algemene voorwaarden | Byte Company</title>
-<meta name="description" content="De algemene voorwaarden van Byte Company voor automatisering, dashboards, apps en websites.">
+<meta name="description" content="De algemene voorwaarden van Byte Company.">
 <link rel="canonical" href="https://bytecompany.nl/voorwaarden.html">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bytecompany.nl/voorwaarden.html">
 <meta property="og:title" content="Algemene voorwaarden | Byte Company">
-<meta property="og:description" content="De algemene voorwaarden van Byte Company voor automatisering, dashboards, apps en websites.">
+<meta property="og:description" content="De algemene voorwaarden van Byte Company.">
 <meta property="og:image" content="https://bytecompany.nl/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -42,12 +42,12 @@ a{color:inherit;text-decoration:none}
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(244,247,246,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav-in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;height:72px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em}
-.brand img{height:34px;width:140px;display:block;object-fit:contain}
+.brand img{height:42px;width:160px;display:block;object-fit:contain}
 .bmark{width:30px;height:30px;border-radius:8px;background:var(--pine);color:var(--mint);display:grid;place-items:center;font-family:var(--mono);font-size:15px;font-weight:700}
-.nav-links{display:grid;grid-template-columns:repeat(5,max-content);justify-content:center;align-items:center;gap:40px;margin-left:auto}
+.nav-links{display:grid;grid-template-columns:repeat(4,max-content);justify-content:center;align-items:center;gap:40px;margin-left:auto}
 .nav-links a{font-size:14.5px;color:var(--slate);transition:color .15s;position:relative;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;flex-shrink:0;font-weight:600;width:100%;min-width:0;height:34px;padding:0}
-.nav-links a::after{content:"";position:absolute;left:6px;right:100%;bottom:-5px;height:2px;border-radius:2px;background:var(--mint);transition:right .18s ease}
-.nav-links a:hover::after,.nav-links a[aria-current="page"]::after{right:6px}
+.nav-links a::after{content:"";position:absolute;left:6px;right:6px;bottom:-6px;height:2px;background:var(--mint);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.nav-links a:hover::after,.nav-links a[aria-current="page"]::after{transform:scaleX(1)}
 .nav-links a:hover{color:var(--ink)}
 .nav-links a[aria-current="page"]{color:var(--ink);font-weight:600}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:9px;font-weight:600;font-size:15px;padding:11px 20px;border:1px solid transparent;cursor:pointer;transition:transform .12s,background .15s}
@@ -148,33 +148,31 @@ footer{background:var(--pine-deep);color:#8FCDBD;padding:44px 0}
 <nav class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="index.html" aria-label="Byte Company — naar home">
-      <img src="logo.png" alt="Byte Company">
+      <picture><source srcset="logo.webp" type="image/webp"><img src="logo.png" alt="Byte Company"></picture>
     </a>
     <div class="nav-links">
       <a href="index.html">Home</a>
-      <a href="diensten.html">Diensten</a>
-      <a href="process-scan.html">Process Scan</a>
+      <a href="index.html#tools">Tools</a>
       <a href="over-ons.html">Over ons</a>
       <a href="contact.html">Contact</a>
     </div>
-    <a class="btn btn-mint nav-cta" href="contact.html">Plan een gesprek</a>
+    <a class="btn btn-mint nav-cta" href="nc-compare.html">NC Compare gratis</a>
     <button class="menu-btn" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="mobielmenu">
       <span></span><span></span><span></span>
     </button>
   </div>
   <div class="mobiel-menu" id="mobielmenu" hidden>
     <a href="index.html">Home</a>
-    <a href="diensten.html">Diensten</a>
-    <a href="process-scan.html">Process Scan</a>
+    <a href="index.html#tools">Tools</a>
     <a href="over-ons.html">Over ons</a>
     <a href="contact.html">Contact</a>
-    <a class="btn btn-mint" href="contact.html">Plan een gesprek</a>
+    <a class="btn btn-mint" href="nc-compare.html">NC Compare gratis</a>
   </div>
 </nav>
 
 <header class="pagehead">
   <div class="wrap">
-    <p class="kicker">voorwaarden/</p>
+    <p class="kicker">voorwaarden</p>
     <h1>Algemene voorwaarden</h1>
     <p>Zo werken we samen. We houden het zo kort en leesbaar mogelijk: wat je van ons mag verwachten, wat wij van jou nodig hebben, en hoe we omgaan met prijzen, rechten en aansprakelijkheid.</p>
     <span class="versie">augustus 2026</span>
@@ -387,8 +385,7 @@ footer{background:var(--pine-deep);color:#8FCDBD;padding:44px 0}
       <a class="brand" href="index.html"><span class="bmark">B</span> Byte Company</a>
       <div class="foot-links">
         <a href="index.html">Home</a>
-        <a href="diensten.html">Diensten</a>
-        <a href="process-scan.html">Process Scan</a>
+        <a href="index.html#tools">Tools</a>
         <a href="over-ons.html">Over ons</a>
         <a href="contact.html">Contact</a>
       </div>
@@ -419,7 +416,6 @@ footer{background:var(--pine-deep);color:#8FCDBD;padding:44px 0}
 })();
 </script>
 
-</script>
 <script src="privacy-cookies.js"></script>
 </body>
 </html>

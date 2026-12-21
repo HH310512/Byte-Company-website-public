@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased — 2026-12-21
+
+- Nieuwe positionering: software voor de maakindustrie, met NC Compare (gratis) en ByteCAD (binnenkort beschikbaar).
+- Homepage opnieuw ingedeeld: beloftes, tools, wat er nog komt, aanmelden voor updates en kort over ons. Console in de hero vervallen.
+- Nieuwe pagina `nc-compare.html`, met NC Compare V1.8.9 om te proberen of te downloaden (`tools/nc-compare.html`).
+- `diensten.html` en `process-scan.html` verwijzen door naar de homepage.
+- Over ons en contact aangepast aan de nieuwe positionering.
+- Ervaring bijgewerkt van 25 naar 30 jaar.
+- Menu en footer: Home, Tools, Over ons, Contact, met de knop "NC Compare gratis".
+- Titels, omschrijvingen, Open Graph, structured data, deelafbeelding en sitemap bijgewerkt.
+- Logo op alle pagina's 160px breed en als WebP met PNG als terugval; onderstreping in het menu overal via scaleX.
+- Privacyverklaring aangevuld met de aanmelding voor updates en het gebruik van NC Compare.
+
 ## Unreleased — 2026-09-02
 
 - Cursoranimatie (cijfers + glow) reageert ~40% directer: demping van 0.20 naar 0.29.
