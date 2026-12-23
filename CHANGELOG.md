@@ -12,6 +12,7 @@
 - Menu en footer: Home, Tools, Achtergrond, Over ons, Contact, met de knop "NC Compare gratis".
 - Titels, omschrijvingen, Open Graph, structured data, deelafbeelding en sitemap bijgewerkt.
 - Logo op alle pagina's 160px breed en als WebP met PNG als terugval; onderstreping in het menu overal via scaleX.
+- Aanmelden voor updates: pop-up in het midden van het scherm zodra de aanmelding is verstuurd, zoals op bytecad.eu.
 - Privacyverklaring aangevuld met de aanmelding voor updates en het gebruik van NC Compare.
 - Algemene voorwaarden herzien voor alle software van Byte Company en maatwerk, met een verwijzing bij de knoppen van NC Compare.
 

@@ -129,6 +129,12 @@ h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;font-weight:700;line-hei
 .cta .form-status.err{background:#FBEAEA;color:#8A3B3B}
 .cta .form-privacy{margin-top:12px;font-size:12.5px;color:var(--slate);text-align:center;line-height:1.5}
 .form-privacy a{color:var(--mint-dark);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+/* pop-up na het aanmelden, zoals op bytecad.eu */
+.popup{margin:auto;width:min(420px,calc(100vw - 40px));padding:36px 28px 30px;border:0;border-radius:16px;background:#fff;color:var(--ink);text-align:center}
+.popup::backdrop{background:var(--pine-deep);opacity:.65}
+.popup h2{font-size:27px}
+.popup p{margin-top:12px}
+.popup .btn{margin-top:24px;min-width:140px;justify-content:center}
 .maatwerk{margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
 
 /* footer */
@@ -389,6 +395,13 @@ footer{background:var(--pine-deep);color:#8FCDBD;padding:44px 0;margin-top:96px}
   </div>
 </footer>
 
+<!-- het aanmeldscript hieronder opent deze pop-up als de aanmelding is verstuurd -->
+<dialog class="popup" id="aangemeld" aria-labelledby="aangemeld-kop" aria-describedby="aangemeld-tekst">
+  <h2 id="aangemeld-kop">Verstuurd</h2>
+  <p id="aangemeld-tekst"></p>
+  <form method="dialog"><button class="btn btn-pine" type="submit">Sluiten</button></form>
+</dialog>
+
 <script>
 (function(){
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -423,6 +436,9 @@ footer{background:var(--pine-deep);color:#8FCDBD;padding:44px 0;margin-top:96px}
     if (!f.reportValidity()) return;
     var status = document.getElementById("aanmeldstatus");
     var submit = f.querySelector('button[type="submit"]');
+    var popup = document.getElementById("aangemeld");
+    var gelukt = "Bedankt! Je hoort van ons zodra er nieuws is.";
+    var verstuurd = false;
     function toon(msg, ok){
       status.textContent = msg;
       status.className = "form-status " + (ok ? "ok" : "err");
@@ -439,13 +455,21 @@ footer{background:var(--pine-deep);color:#8FCDBD;padding:44px 0;margin-top:96px}
       })
     }).then(function(r){
       if (!r.ok) throw new Error();
-      toon("Bedankt! Je hoort van ons zodra er nieuws is.", true);
+      toon(gelukt, true);
       f.reset();
+      verstuurd = true;
     }).catch(function(){
       toon("Aanmelden is niet gelukt. Bel of app ons op +31 6 27 24 98 77.", false);
     }).finally(function(){
       submit.disabled = false;
       submit.textContent = "Houd me op de hoogte";
+      /* de uitgeschakelde knop verliest de focus: geef die terug voor toetsenbord en schermlezer */
+      if (document.activeElement === document.body) submit.focus({ preventScroll: true });
+      /* oude browsers zonder dialog tonen alleen de melding bij het formulier */
+      if (verstuurd && popup.showModal) {
+        document.getElementById("aangemeld-tekst").textContent = gelukt;
+        popup.showModal();
+      }
     });
   });
 })();
