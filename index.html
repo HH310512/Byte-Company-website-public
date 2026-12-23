@@ -343,7 +343,6 @@ footer{background:var(--pine-deep);color:#8FCDBD;padding:44px 0;margin-top:96px}
       </div>
       <form class="aanmeld" id="aanmeldform" novalidate>
         <input type="hidden" name="onderwerp" value="Aanmelding updates">
-        <input type="hidden" name="bron" value="bytecompany.nl">
         <div class="veld">
           <label for="aanmeld-email">E-mailadres</label>
           <input id="aanmeld-email" name="email" type="email" placeholder="jan@bedrijf.nl" required autocomplete="email">
@@ -415,9 +414,9 @@ footer{background:var(--pine-deep);color:#8FCDBD;padding:44px 0;margin-top:96px}
 </script>
 
 <script>
-/* aanmelden voor updates: eigen Formspree-formulier, gedeeld met bytecad.eu; het veld bron toont waar de aanmelding vandaan komt */
+/* aanmelden voor updates: zelfde Formspree-formulier als contact.html, herkenbaar aan het onderwerp */
 (function(){
-  var FORM_ENDPOINT = "https://formspree.io/f/xnpvozay";
+  var FORM_ENDPOINT = "https://formspree.io/f/mjgnoazk";
   document.getElementById("aanmeldform").addEventListener("submit", function(e){
     e.preventDefault();
     var f = e.target;
@@ -436,8 +435,7 @@ footer{background:var(--pine-deep);color:#8FCDBD;padding:44px 0;margin-top:96px}
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
         email: f.email.value.trim(),
-        onderwerp: f.onderwerp.value,
-        bron: f.bron.value
+        onderwerp: f.onderwerp.value
       })
     }).then(function(r){
       if (!r.ok) throw new Error();
